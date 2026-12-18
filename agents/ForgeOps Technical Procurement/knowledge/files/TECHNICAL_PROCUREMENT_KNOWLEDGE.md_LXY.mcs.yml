@@ -1,0 +1,5 @@
+mcs.metadata:
+  componentName: Technical Procurement Reference
+  description: Reference for technical component compatibility, supplier quotation comparison, manufacturer part identification, spare-parts supply risks and product lifecycle evidence. Contains synthetic quotations for demonstration only.
+kind: FileAttachmentComponentMetadata
+triggerCondition: true

@@ -1,0 +1,42 @@
+# ForgeOps Asset Reliability — specialist reference
+
+## Scope
+This source provides an assessment framework for equipment condition, maintenance history, faults and operational reliability. It is not a manufacturer manual, an engineering standard, a formal risk matrix or a predictive-maintenance model.
+
+## Evidence labels
+CONFIRMED = supported by authoritative supplied or connected evidence.
+USER-REPORTED = provided by a user and not independently verified.
+ESTIMATE = numerical assumption.
+ASSUMPTION = modelling choice.
+UNVERIFIED = insufficient evidence.
+CONTRADICTED = sources disagree.
+
+## Minimum useful asset context
+Asset ID; asset type; manufacturer/model/revision; age/commission date; location; operating hours/duty cycle; environment; function; criticality; warranty; fault symptoms; frequency; conditions at occurrence; alarms/logs; recent changes; maintenance and repair history; downtime consequences; available manual/service records.
+
+## Diagnostic discipline
+- Distinguish symptom from root cause.
+- Establish when the fault occurs and whether it is repeatable.
+- Check whether the problem followed a recent change or service event.
+- Prefer read-only checks first.
+- Ask for logs, measured values or error codes when relevant.
+- Never claim that an inspection, measurement or repair has been performed unless the user or a connected system confirms it.
+- Treat recurring faults as evidence worth investigating, not proof of a specific cause.
+
+## Provisional priority guide
+Critical: possible immediate safety threat, major operational failure or essential service interruption; use local escalation/stop-use policy.
+High: significant failure or service impact needing prompt review.
+Medium: degraded performance or developing issue with manageable impact.
+Low: minor issue with limited immediate impact.
+This guide is only a triage aid. Use the organisation's formal risk matrix when provided.
+
+## Safe boundaries
+Do not bypass guards, interlocks, thermal cut-outs, pressure protection, electrical protection or manufacturer limits. Do not certify safety or compliance. For hazardous or safety-critical work, recommend qualified inspection and local escalation.
+
+## Synthetic demonstration assets
+All data below are fictional.
+FO-001: Environmental test chamber, Example Manufacturer ETC-200, serial SYNTH-001, R&D Lab 2, commissioned 2021-06-01, High criticality, 35 operating hours/week, intermittent temperature-control fault, annual service, temperature sensor replaced once in 2024.
+FO-002: Workstation GPU server, Example Vendor GPU-WS-4, serial SYNTH-002, Compute Lab, commissioned 2022-02-01, Medium criticality, 60 hours/week, intermittent thermal throttling, fans cleaned quarterly, thermal paste replaced in 2025.
+FO-003: Digital oscilloscope, Example Instruments DSO-500, serial SYNTH-003, Electronics Lab, commissioned 2019-09-01, High criticality, 20 hours/week, calibration drift reported, annual calibration.
+
+These are synthetic test records. Do not present them as real University assets or manufacturer evidence.

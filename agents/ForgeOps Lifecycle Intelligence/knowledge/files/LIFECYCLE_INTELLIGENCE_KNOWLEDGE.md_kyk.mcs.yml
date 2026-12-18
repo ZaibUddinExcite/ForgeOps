@@ -1,0 +1,5 @@
+mcs.metadata:
+  componentName: Lifecycle Intelligence Reference
+  description: Reference for lifecycle-cost modelling, repair-versus-replace analysis, downtime calculations, assumptions, financial sensitivity and the synthetic FO-001 test case. This is a prototype calculation model, not accounting or investment advice.
+kind: FileAttachmentComponentMetadata
+triggerCondition: true

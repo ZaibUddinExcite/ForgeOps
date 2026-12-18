@@ -1,0 +1,5 @@
+mcs.metadata:
+  componentName: ForgeOps Synthetic Asset Register
+  description: Fictional demonstration asset register containing FO-001, FO-002 and FO-003, including equipment identity, location, criticality, operating hours, reported faults and maintenance history. Use only for prototype management-report testing. These are not real University assets or a complete organisational inventory.
+kind: FileAttachmentComponentMetadata
+triggerCondition: true

@@ -1,0 +1,37 @@
+# ForgeOps Technical Procurement — specialist reference
+
+## Scope
+This source defines the prototype approach to technical compatibility, quotation comparison, spare-parts exposure and obsolescence. It contains no verified live supplier data.
+
+## Compatibility checklist
+Verify as relevant:
+- Exact manufacturer, part number, model and revision.
+- Mechanical dimensions, mounting, tolerances and connector pinout.
+- Electrical supply, voltage, current, power, protection and grounding.
+- Capacity, accuracy, bandwidth, sampling, throughput or other application-specific performance.
+- Interfaces, protocols, drivers, firmware, software and OS support.
+- Environmental limits, cooling, vibration, humidity, temperature and ingress protection.
+- Calibration, traceability, certification, standards and safety approvals.
+- Warranty, support, returns, serviceability and lifecycle status.
+
+Classify each candidate:
+COMPATIBLE — every material mandatory requirement has supporting evidence.
+NOT COMPATIBLE — at least one material requirement conflicts.
+UNVERIFIED — evidence is incomplete or inconclusive.
+
+A matching connector or similar headline specification is not proof of compatibility.
+
+## Quote comparison
+Compare exact item/revision, quantity, currency, tax, delivery, installation, commissioning, calibration, warranty, returns, support, lead time, quote date/validity, exclusions and supplier identity. Never rank only by headline price. Do not invent current stock or delivery information.
+
+## Obsolescence evidence
+Distinguish a formal manufacturer end-of-life/end-of-sale/end-of-support notice from a distributor stock-out or temporary unavailability. Record exact part and revision, notice date, last-time-buy date, support end date, approved successor, authorised supply evidence and compatibility documentation. If evidence is absent, lifecycle status is UNVERIFIED.
+
+## Synthetic quotations — all figures fictional
+Q-001: Repair of ETC-200 controller; Example Service Ltd; £900; six-month warranty; 10-day lead time; quote summary only, no root-cause report.
+Q-002: ETC-200 replacement; Example Supplier A; £3,200 equipment; £100 delivery; £250 installation; 24-month warranty; 14-day lead time; datasheet and compatibility statement required.
+Q-003: Alternative ATC-210; Example Supplier B; £2,850 equipment; £150 delivery; £300 installation; 12-month warranty; 21-day lead time; compatibility not established.
+
+Known equipment+delivery+installation totals before tax and other unknown costs: Q-002 = £3,550; Q-003 = £3,300. These are partial comparisons and do not establish that Q-003 is usable or the best overall option.
+
+Never present the fictional suppliers or quotations as real offers.

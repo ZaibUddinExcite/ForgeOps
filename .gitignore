@@ -1,0 +1,15 @@
+# Copilot Studio local environment and synchronisation metadata
+.mcs/
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.secrets.*
+
+# Editor / operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

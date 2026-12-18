@@ -1,0 +1,33 @@
+# ForgeOps Lifecycle Intelligence — specialist reference
+
+## Scope
+Use transparent, undiscounted lifecycle scenarios to compare repair and replacement options. This is not an NPV, depreciation, tax or accounting model.
+
+## Required inputs
+Currency; analysis period; repair quotation; annual repair maintenance; repair downtime days; replacement price; delivery; installation/commissioning; annual replacement maintenance; replacement downtime days; downtime cost/day; disposal; residual value. Unknown values remain unknown, not zero.
+
+## Formulas
+Repair total = repair quote + (annual repair maintenance × years) + (repair downtime days × downtime cost/day) + other explicitly stated repair costs.
+
+Replacement total = replacement price + delivery + installation + (annual replacement maintenance × years) + (replacement downtime days × downtime cost/day) + disposal − residual value + other explicitly stated replacement costs.
+
+Difference = replacement total − repair total. Positive means repair is lower in this model; negative means replacement is lower.
+
+Exclude the historic purchase price from a forward-looking incremental comparison because it is generally a sunk cost. If a separate accounting or depreciation analysis is requested, identify that as a different task and refer to finance.
+
+## Synthetic FO-001 case — all figures fictional
+Asset: Example Manufacturer ETC-200 environmental test chamber. Intermittent temperature-control fault.
+Repair quote £900; annual repair maintenance £250; repair downtime 5 days.
+Replacement price £3,200; delivery £100; installation £250; annual replacement maintenance £180; replacement downtime 2 days; disposal £100; residual value £0.
+Downtime cost £300/day; analysis period 3 years.
+
+Repair = £900 + (3 × £250) + (5 × £300) = £3,150.
+Replacement = £3,200 + £100 + £250 + (3 × £180) + (2 × £300) + £100 − £0 = £4,790.
+Difference = £4,790 − £3,150 = £1,640. Repair is £1,640 lower in this model only.
+
+Sensitivity at £500/day downtime:
+Repair = £900 + £750 + £2,500 = £4,150.
+Replacement = £3,200 + £100 + £250 + £540 + £1,000 + £100 = £5,190.
+Difference = £5,190 − £4,150 = £1,040.
+
+This does not prove repair is technically viable. The repair scope, root cause, warranty, component availability and recurrence risk require evidence. Lowest modelled cost is not automatically the correct engineering decision. Avoid double-counting costs.

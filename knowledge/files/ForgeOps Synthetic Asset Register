@@ -1,0 +1,4 @@
+asset_id,asset_name,manufacturer,model,serial_number,location,commissioned_date,criticality,operating_hours_per_week,reported_fault,maintenance_history,data_status
+FO-001,Environmental test chamber,Example Manufacturer,ETC-200,SYNTH-001,R&D Lab 2,2021-06-01,High,35,Intermittent temperature-control fault,Annual service; temperature sensor replaced once in 2024,Synthetic demonstration data
+FO-002,Workstation GPU server,Example Vendor,GPU-WS-4,SYNTH-002,Compute Lab,2022-02-01,Medium,60,Intermittent thermal throttling,Fans cleaned quarterly; thermal paste replaced in 2025,Synthetic demonstration data
+FO-003,Digital oscilloscope,Example Instruments,DSO-500,SYNTH-003,Electronics Lab,2019-09-01,High,20,Calibration drift reported,Calibration performed annually,Synthetic demonstration data

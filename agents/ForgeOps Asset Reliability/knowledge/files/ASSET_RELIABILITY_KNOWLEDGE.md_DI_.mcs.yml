@@ -1,0 +1,5 @@
+mcs.metadata:
+  componentName: Asset Reliability Reference
+  description: Reference for equipment identity, fault evidence, maintenance history, provisional triage, safe diagnostic boundaries, and synthetic demonstration assets. This is prototype guidance, not manufacturer documentation or a formal engineering risk matrix.
+kind: FileAttachmentComponentMetadata
+triggerCondition: true

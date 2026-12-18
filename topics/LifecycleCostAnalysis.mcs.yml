@@ -1,0 +1,188 @@
+mcs.metadata:
+  componentName: Lifecycle Cost Analysis
+kind: AdaptiveDialog
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: RepairQuote
+    description: The one-off quoted cost of carrying out the proposed repair, excluding separately entered recurring maintenance and downtime costs.
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: RepairAnnualMaintenance
+    description: The expected annual maintenance expenditure for the repaired asset, expressed in the selected currency per year.
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: RepairDowntimeDays
+    description: The expected number of days of downtime associated with the repair option over the defined comparison period.
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: ReplacementPrice
+    description: The one-off purchase price of the replacement equipment, excluding delivery and installation entered separately.
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: DeliveryCost
+    description: The one-off delivery cost of the replacement equipment.
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: InstallationCost
+    description: The one-off installation, commissioning or setup cost of the replacement equipment.
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: ReplacementAnnualMaintenance
+    description: The expected annual maintenance expenditure for the replacement equipment, expressed in the selected currency per year.
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: ReplacementDowntimeDays
+    description: The expected number of days of downtime associated with the replacement option over the defined comparison period.
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: DowntimeCostPerDay
+    description: The estimated financial cost of one day of operational downtime, applied consistently to both options.
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: DisposalCost
+    description: The one-off cost of decommissioning and disposing of the existing equipment under the replacement option.
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: ResidualValue
+    description: The expected residual or recovery value at the end of the comparison, deducted from replacement expenditure. Enter zero only when a genuine zero value is established.
+    shouldPromptUser: true
+
+  - kind: AutomaticTaskInput
+    propertyName: AnalysisYears
+    description: The number of years over which recurring maintenance expenditure is compared. Must be greater than zero.
+    shouldPromptUser: true
+    inputSettings:
+      validation: =Topic.AnalysisYears > 0
+      invalidPrompt:
+        activity: Please enter an analysis period greater than zero years.
+        mode: Strict
+
+  - kind: AutomaticTaskInput
+    propertyName: CurrencyCode
+    description: Three-letter ISO 4217 currency code used for all monetary values in the analysis, such as GBP, USD, or EUR.
+    shouldPromptUser: true
+
+modelDescription: Deterministic calculator for comparing repair and replacement lifecycle expenditure over a defined analysis period. Collects typed financial inputs, calculates repair total, replacement total and their difference using Power Fx, and returns the numerical results to ForgeOps. Use only when sufficient numerical inputs are available. Does not independently determine technical suitability or approve expenditure.
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: SetVariable
+      id: setVariable_DSObq2
+      variable: Topic.RepairTotal
+      value: |-
+        =Topic.RepairQuote +
+        (Topic.RepairAnnualMaintenance * Topic.AnalysisYears) +
+        (Topic.RepairDowntimeDays * Topic.DowntimeCostPerDay)
+
+    - kind: SetVariable
+      id: setVariable_sEu5R7
+      variable: Topic.ReplacementTotal
+      value: |-
+        =Topic.ReplacementPrice +
+        Topic.DeliveryCost +
+        Topic.InstallationCost +
+        (Topic.ReplacementAnnualMaintenance * Topic.AnalysisYears) +
+        (Topic.ReplacementDowntimeDays * Topic.DowntimeCostPerDay) +
+        Topic.DisposalCost -
+        Topic.ResidualValue
+
+    - kind: SetVariable
+      id: setVariable_wPteAV
+      variable: Topic.ReplacementMinusRepair
+      value: =Topic.ReplacementTotal - Topic.RepairTotal
+
+inputType:
+  properties:
+    AnalysisYears:
+      displayName: AnalysisYears
+      description: The number of years over which recurring maintenance expenditure is compared. Must be greater than zero.
+      type: Number
+
+    CurrencyCode:
+      displayName: CurrencyCode
+      description: Three-letter ISO 4217 currency code used for all monetary values in the analysis, such as GBP, USD, or EUR.
+      type: String
+
+    DeliveryCost:
+      displayName: DeliveryCost
+      description: The one-off delivery cost of the replacement equipment.
+      type: Number
+
+    DisposalCost:
+      displayName: DisposalCost
+      description: The one-off cost of decommissioning and disposing of the existing equipment under the replacement option.
+      type: Number
+
+    DowntimeCostPerDay:
+      displayName: DowntimeCostPerDay
+      description: The estimated financial cost of one day of operational downtime, applied consistently to both options.
+      type: Number
+
+    InstallationCost:
+      displayName: InstallationCost
+      description: The one-off installation, commissioning or setup cost of the replacement equipment.
+      type: Number
+
+    RepairAnnualMaintenance:
+      displayName: RepairAnnualMaintenance
+      description: The expected annual maintenance expenditure for the repaired asset, expressed in the selected currency per year.
+      type: Number
+
+    RepairDowntimeDays:
+      displayName: RepairDowntimeDays
+      description: The expected number of days of downtime associated with the repair option over the defined comparison period.
+      type: Number
+
+    RepairQuote:
+      displayName: RepairQuote
+      description: The one-off quoted cost of carrying out the proposed repair, excluding separately entered recurring maintenance and downtime costs.
+      type: Number
+
+    ReplacementAnnualMaintenance:
+      displayName: ReplacementAnnualMaintenance
+      description: The expected annual maintenance expenditure for the replacement equipment, expressed in the selected currency per year.
+      type: Number
+
+    ReplacementDowntimeDays:
+      displayName: ReplacementDowntimeDays
+      description: The expected number of days of downtime associated with the replacement option over the defined comparison period.
+      type: Number
+
+    ReplacementPrice:
+      displayName: ReplacementPrice
+      description: The one-off purchase price of the replacement equipment, excluding delivery and installation entered separately.
+      type: Number
+
+    ResidualValue:
+      displayName: ResidualValue
+      description: The expected residual or recovery value at the end of the comparison, deducted from replacement expenditure. Enter zero only when a genuine zero value is established.
+      type: Number
+
+outputType:
+  properties:
+    RepairTotal:
+      displayName: RepairTotal
+      description: Total modelled repair expenditure over the specified analysis period, including repair quotation, recurring maintenance and repair downtime.
+      type: Number
+
+    ReplacementMinusRepair:
+      displayName: ReplacementMinusRepair
+      description: Replacement total minus repair total. A positive result means repair has the lower modelled cost; a negative result means replacement has the lower modelled cost.
+      type: Number
+
+    ReplacementTotal:
+      displayName: ReplacementTotal
+      description: Total modelled replacement expenditure over the specified analysis period, including purchase, delivery, installation, recurring maintenance, replacement downtime and disposal, less residual value.
+      type: Number

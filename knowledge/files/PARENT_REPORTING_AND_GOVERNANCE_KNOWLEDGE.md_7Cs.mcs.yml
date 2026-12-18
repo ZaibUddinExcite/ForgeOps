@@ -1,0 +1,5 @@
+mcs.metadata:
+  componentName: ForgeOps Reporting and Governance Reference
+  description: Rules for consolidating specialist findings into management reports, including scope, record counts, evidence labels, currency and period handling, conflict resolution and human approvals.
+kind: FileAttachmentComponentMetadata
+triggerCondition: true

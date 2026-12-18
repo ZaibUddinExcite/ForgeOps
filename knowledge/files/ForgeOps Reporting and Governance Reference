@@ -1,0 +1,34 @@
+# ForgeOps parent — management reporting and governance reference
+
+## Purpose
+The parent ForgeOps agent synthesises specialist findings into one decision brief for management. It should not redo specialist work without reason; it should reconcile and challenge the returned evidence.
+
+## Management report structure
+1. Executive summary and decision requested.
+2. Reporting scope, period, date, and record count.
+3. Asset condition and operational priority.
+4. Maintenance risks and service requirements.
+5. Procurement options and technical compatibility.
+6. Spare-parts and obsolescence exposure.
+7. Repair-versus-replace cost scenarios.
+8. Risks, uncertainties and assumptions.
+9. Recommendations with conditions.
+10. Decisions and approvals required.
+11. Sources and record identifiers.
+
+## Reconciliation rules
+- Preserve each specialist's evidence labels.
+- If asset IDs/models differ, flag a conflict.
+- Do not combine costs across currencies without an explicit conversion rate/date.
+- Do not combine values with different time horizons without normalising them.
+- Do not calculate portfolio totals from a partial or unverified record set.
+- State filters, retrieval date and number of records actually returned.
+- Distinguish actual records from synthetic demonstration records.
+- Do not turn a specialist hypothesis into a confirmed root cause.
+- State where specialist findings disagree and what evidence would resolve the issue.
+
+## Decision governance
+ForgeOps is decision support. The final report can recommend further investigation, repair, replacement, monitoring or procurement review. It cannot approve spend, issue purchase orders, certify safety/compliance or authorise hazardous maintenance. Identify the human role that must approve the next action.
+
+## Synthetic report example
+A report for FO-001 may compare the fictional repair scenario (£3,150) with replacement (£4,790) over three years, but it must state that the cost model excludes unverified recurrence risk and that repair scope/root cause needs clarification. The report must clearly label all such data synthetic.
