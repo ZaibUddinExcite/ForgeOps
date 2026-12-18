@@ -2,7 +2,7 @@
 
 ForgeOps is a Microsoft Copilot Studio prototype for engineering asset assessment and management reporting. A parent agent coordinates three specialist agents and uses a deterministic Power Fx topic for lifecycle-cost calculations.
 
-> **Project status:** portfolio prototype, not a production asset-management system. All asset records, supplier names, quotations and case figures in this repository are fictional demonstration data.
+> **Project status:** Prototype, not a production asset-management system. All asset records, supplier names, quotations and case figures in this repository are fictional demonstration data.
 
 ## Problem
 
@@ -97,7 +97,7 @@ Useful Microsoft documentation:
 
 ## Public repository notes
 
-- All included demonstration assets, quotation examples and suppliers are fictional.
+- All included demonstration assets, quotation examples, and suppliers are fictional.
 - The local `.mcs/` connection and synchronisation metadata folder from the original export has deliberately been excluded. It contained University environment/account identifiers and local sync state and should not be published.
 - Review the repository and any future changes for credentials, environment identifiers, internal URLs and non-public University material before pushing them.
 - No open-source licence is included. Public visibility on GitHub does not, by itself, grant permission to reuse or redistribute the contents.
